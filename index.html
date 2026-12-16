@@ -231,6 +231,18 @@
       .logo-fx:hover { scale: 1.08; filter: drop-shadow(0 0 14px rgba(125,211,252,.7)); }
     }
     @media (prefers-reduced-motion: reduce) { .logo-big, .logo-orbit { animation: none !important; } }
+
+    /* ===== EFEK GAUGE SKOR SUS ===== */
+    .sus-dot { filter: drop-shadow(0 0 6px rgba(125,211,252,.95)); transition: opacity .3s ease; }
+    .sus-done .sus-dot { animation: susDotPulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes susDotPulse { 0%, 100% { scale: 1; } 50% { scale: 1.55; } }
+    .sus-done path[stroke^="url"] { filter: drop-shadow(0 0 7px rgba(52,211,153,.55)); animation: susGlow 3s ease-in-out infinite alternate; }
+    @keyframes susGlow { from { filter: drop-shadow(0 0 4px rgba(56,189,248,.4)); } to { filter: drop-shadow(0 0 10px rgba(52,211,153,.8)); } }
+    .sus-done .tabular-nums { animation: susNumPop .7s cubic-bezier(.2,.9,.3,1.4); }
+    @keyframes susNumPop { 50% { scale: 1.14; } }
+    .sus-badge-pop { animation: susBadge .7s cubic-bezier(.2,.9,.3,1.4) both; }
+    @keyframes susBadge { from { scale: .6; opacity: 0; } to { scale: 1; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .sus-done *, .sus-badge-pop { animation: none !important; } }
   </style>
 </head>
 <body class="min-h-screen bg-silver-mist text-[#0F172A] font-body antialiased">
@@ -1371,6 +1383,66 @@
           p.addEventListener('pointerleave', () => { p.style.transform = ''; });
         });
       }
+    })();
+  </script>
+
+  <script>
+    /* ===== EFEK GAUGE SKOR SUS ===== */
+    (function () {
+      const arc = document.querySelector('path[stroke="url(#susGaugeGrad)"]');
+      if (!arc) return;
+      const svg = arc.ownerSVGElement;
+      const box = svg.parentElement;
+      const num = box.querySelector('.tabular-nums');
+      const badge = arc.closest('.rounded-2xl') && arc.closest('.rounded-2xl').querySelector('span.rounded-full');
+      if (!num) return;
+      const TOTAL = 201.1, FINAL = 88.75;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('r', '6.5');
+      dot.setAttribute('fill', '#fff');
+      dot.setAttribute('class', 'sus-dot');
+      svg.appendChild(dot);
+
+      const set = (v) => {
+        arc.setAttribute('stroke-dasharray', (TOTAL * v / 100) + ' ' + TOTAL);
+        num.textContent = v.toFixed(2).replace('.', ',');
+        const a = Math.PI * v / 100;
+        dot.setAttribute('cx', (80 - 64 * Math.cos(a)).toFixed(2));
+        dot.setAttribute('cy', (80 - 64 * Math.sin(a)).toFixed(2));
+      };
+
+      set(FINAL);
+      if (reduce || !('IntersectionObserver' in window)) { box.classList.add('sus-done'); return; }
+
+      // Kondisi awal: kosong, lalu animasi saat terlihat
+      set(0);
+      arc.style.opacity = '0';
+      dot.style.opacity = '0';
+      if (badge) badge.style.opacity = '0';
+
+      const run = () => {
+        arc.style.opacity = '1';
+        dot.style.opacity = '1';
+        const t0 = performance.now(), dur = 2000;
+        const tick = (now) => {
+          const k = Math.min((now - t0) / dur, 1);
+          set(FINAL * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(tick);
+          else {
+            set(FINAL);
+            box.classList.add('sus-done');
+            if (badge) { badge.style.opacity = ''; badge.classList.add('sus-badge-pop'); }
+          }
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { io.disconnect(); run(); }
+      }, { threshold: 0.6 });
+      io.observe(box);
     })();
   </script>
 
