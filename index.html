@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Case Study — SILAU (Pencatat Transaksi Laundry)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#255A82',
+          },
+          fontFamily: {
+            'display': ['"Lexend"', 'sans-serif'],
+            'headline': ['"Lexend"', 'sans-serif'],
+            'body': ['"Lexend"', 'sans-serif'],
+            'label': ['"Lexend"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+            'label-lg': ['16px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['14px', { lineHeight: '18px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    html { scroll-behavior: smooth; }
+    .hero-silver-dark {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(226, 232, 240, 0.28), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 88% 25%, rgba(56, 189, 248, 0.20), transparent 55%),
+        radial-gradient(ellipse 45% 40% at 12% 70%, rgba(148, 163, 184, 0.22), transparent 55%),
+        linear-gradient(165deg, #0B1120 0%, #162033 48%, #223047 100%);
+    }
+    .bg-silver-mist {
+      background-color: #DCE4EE;
+      background-image:
+        radial-gradient(ellipse 55% 35% at 15% 12%, rgba(255, 255, 255, 0.90), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 28%, rgba(125, 211, 252, 0.38), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 25% 65%, rgba(186, 230, 253, 0.30), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 80% 85%, rgba(255, 255, 255, 0.75), transparent 60%),
+        linear-gradient(to right, rgba(71, 85, 105, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(71, 85, 105, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .bg-silver-band {
+      background:
+        radial-gradient(ellipse 50% 45% at 10% 20%, rgba(186, 230, 253, 0.35), transparent 60%),
+        radial-gradient(ellipse 45% 40% at 90% 80%, rgba(255, 255, 255, 0.85), transparent 60%),
+        linear-gradient(180deg, #E8EEF5 0%, #DDE5F0 50%, #E6ECF4 100%);
+    }
+    .text-chrome-light {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 55%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-chrome-dark {
+      background: linear-gradient(135deg, #0F172A 0%, #334155 55%, #0369A1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass-light {
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 245, 249, 0.48) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.16), 0 2px 6px -1px rgba(15, 23, 42, 0.05), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    }
+    .glass-light-tint {
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.72) 0%, rgba(207, 236, 254, 0.54) 100%);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 44px -16px rgba(3, 105, 161, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    }
+    .glass-dark {
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.16) 0%, rgba(148, 163, 184, 0.06) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(226, 232, 240, 0.28);
+      box-shadow: 0 24px 48px -16px rgba(2, 6, 23, 0.62), inset 0 1.5px 0 rgba(255, 255, 255, 0.34);
+    }
+    .bg-dot-figma {
+      background-color: rgba(248, 250, 252, 0.85);
+      background-image: radial-gradient(#94A3B8 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .app-aurora {
+      background: linear-gradient(180deg, #E2F3FD 0%, #F4FAFF 55%, #EBF6FD 100%);
+    }
+    .phone-frame {
+      box-shadow: 0 32px 64px -14px rgba(2, 6, 23, 0.78), 0 0 0 1px rgba(226, 232, 240, 0.40);
+    }
+    .img-slot.missing img { display: none; }
+    .img-slot .fallback { display: none; }
+    .img-slot.missing .fallback { display: flex; }
+  </style>
+</head>
+<body class="min-h-screen bg-silver-mist text-[#0F172A] font-body antialiased">
+
+  <!-- Sticky Top Nav (Mengikuti saat scroll ke bawah) -->
+  <header class="sticky top-0 z-50 bg-[#0B1120]/85 backdrop-blur-xl border-b border-white/15">
+    <div class="max-w-[1120px] w-full mx-auto px-6 sm:px-8 py-4 flex items-center justify-between gap-4 text-[13px] font-label">
+      <a href="#overview" class="flex items-center gap-2.5 shrink-0">
+        <div class="img-slot w-8 h-8 rounded-full bg-white p-0.5 ring-1 ring-white/40 flex items-center justify-center overflow-hidden">
+          <img src="assets/logo-silau.png" alt="Logo SILAU" class="w-full h-full object-contain" onerror="this.parentElement.classList.add('missing')" />
+          <span class="fallback text-[#255A82] font-bold text-xs">S</span>
+        </div>
+        <span class="font-headline text-[15px] tracking-tight text-white">SILAU</span>
+      </a>
+      <nav aria-label="Navigasi Case Study" class="flex items-center gap-4 sm:gap-6 text-[#CBD5E1] overflow-x-auto">
+        <a href="#profil" class="nav-link text-white font-medium whitespace-nowrap hover:text-white transition-colors">Profil</a>
+        <a href="#empathize" class="nav-link whitespace-nowrap hover:text-white transition-colors">Empathize</a>
+        <a href="#define" class="nav-link whitespace-nowrap hover:text-white transition-colors">Define</a>
+        <a href="#ideate" class="nav-link whitespace-nowrap hover:text-white transition-colors">Ideate</a>
+        <a href="#prototype" class="nav-link whitespace-nowrap hover:text-white transition-colors">Prototype</a>
+        <a href="#test" class="nav-link whitespace-nowrap hover:text-white transition-colors">Test</a>
+        <a href="#refleksi" class="nav-link whitespace-nowrap hover:text-white transition-colors">Refleksi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO & OVERVIEW -->
+  <section id="overview" class="relative hero-silver-dark text-white overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-[480px] h-[480px] rounded-full bg-[#38BDF8]/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#94A3B8]/10 blur-3xl"></div>
+
+    <!-- Main Hero Split -->
+    <div id="profil" class="scroll-mt-20 relative z-10 max-w-[1120px] w-full mx-auto px-6 sm:px-8 py-12 grid grid-cols-12 gap-8 items-center">
+      <div class="col-span-12 lg:col-span-5 flex flex-col gap-5">
+        <h1 class="font-headline text-[34px] sm:text-[40px] leading-[1.12] tracking-tight text-chrome-light">
+          SILAU — Pencatat<br />Transaksi Laundry
+        </h1>
+
+        <p class="text-[15px] leading-relaxed text-[#CBD5E1] text-pretty max-w-[440px]">
+          Aplikasi <strong class="text-white">pencatat transaksi laundry</strong> (bukan kasir penuh) yang dirancang sederhana untuk pemilik usaha laundry rumahan agar pencatatan lebih cepat, akurat, dan mudah dipantau lewat HP.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="https://www.figma.com/proto/cXD6vedRmlOb300ltHisAd/SILAU---Aura-s?node-id=229-582&p=f&t=96SH4DwMvs9j0NWV-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=229%3A582" target="_blank" rel="noopener noreferrer" class="pl-5 pr-2 py-2.5 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#7DD3FC] to-[#E0F2FE] hover:brightness-105 text-[#0F172A] font-headline text-[13.5px] inline-flex items-center gap-3 shadow-[0_0_32px_rgba(56,189,248,0.65)] ring-1 ring-white/90 transition-all">
+            <span>Lihat Prototype Figma</span>
+            <span class="w-7 h-7 rounded-full bg-[#0F172A] text-[#7DD3FC] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+            </span>
+          </a>
+          <a href="#empathize" class="px-4 py-2.5 rounded-full glass-dark hover:bg-white/20 text-white font-label text-[13px] inline-flex items-center gap-1.5 transition-colors">
+            <span>Lihat Studi Kasus</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">south</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 3-Phone Showcase -->
+      <div class="col-span-12 lg:col-span-7 relative flex items-center justify-center min-h-[380px] sm:min-h-[430px]">
+        <div class="pointer-events-none absolute w-[320px] sm:w-[420px] h-[320px] sm:h-[420px] rounded-full border border-white/15"></div>
+        <div class="pointer-events-none absolute w-[260px] sm:w-[340px] h-[260px] sm:h-[340px] rounded-full border border-[#7DD3FC]/20"></div>
+        <div class="pointer-events-none absolute inset-12 rounded-full bg-[#38BDF8]/15 blur-3xl"></div>
+
+        <div class="relative w-full max-w-[600px] h-[360px] sm:h-[410px] flex items-center justify-center">
+          <!-- Phone 1 -->
+          <div class="hidden sm:flex absolute left-2 top-8 w-[182px] h-[368px] rounded-[26px] bg-[#1E293B] p-1.5 phone-frame -rotate-6 z-10 flex-col">
+            <div class="img-slot rounded-[21px] overflow-hidden w-full h-full bg-white flex items-center justify-center">
+              <img src="assets/hero-welcome.png" alt="Layar Selamat Datang SILAU" class="w-full h-full object-cover object-top" onerror="this.parentElement.classList.add('missing')" />
+              <div class="fallback flex-col items-center justify-center p-4 text-center text-[#475569] text-[11px]">
+                <span class="font-bold text-[#255A82] mb-1">Selamat Datang</span>
+                <span>Simpan gambar di <code>assets/hero-welcome.png</code></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone 2 -->
+          <div class="relative z-30 -translate-y-2 w-[190px] sm:w-[204px] h-[370px] sm:h-[412px] rounded-[28px] bg-[#0F172A] p-1.5 phone-frame flex flex-col">
+            <div class="img-slot rounded-[23px] overflow-hidden w-full h-full bg-white flex items-center justify-center">
+              <img src="assets/hero-home.png" alt="Layar Homepage SILAU" class="w-full h-full object-cover object-top" onerror="this.parentElement.classList.add('missing')" />
+              <div class="fallback flex-col items-center justify-center p-4 text-center text-[#475569] text-[11px]">
+                <span class="font-bold text-[#255A82] mb-1">Homepage SILAU</span>
+                <span>Simpan gambar di <code>assets/hero-home.png</code></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone 3 -->
+          <div class="hidden sm:flex absolute right-2 top-8 w-[182px] h-[368px] rounded-[26px] bg-[#1E293B] p-1.5 phone-frame rotate-6 z-10 flex-col">
+            <div class="img-slot rounded-[21px] overflow-hidden w-full h-full bg-white flex items-center justify-center">
+              <img src="assets/hero-nota.png" alt="Layar Detail Nota SILAU" class="w-full h-full object-cover object-top" onerror="this.parentElement.classList.add('missing')" />
+              <div class="fallback flex-col items-center justify-center p-4 text-center text-[#475569] text-[11px]">
+                <span class="font-bold text-[#255A82] mb-1">Detail Nota</span>
+                <span>Simpan gambar di <code>assets/hero-nota.png</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative w-full overflow-hidden leading-none" aria-hidden="true">
+      <svg viewBox="0 0 1280 48" fill="none" class="w-full h-10 block" preserveAspectRatio="none">
+        <path d="M0 24 C320 48, 960 0, 1280 24 L1280 48 L0 48 Z" fill="#E4EBF3"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 1. PROFIL PROYEK -->
+  <section class="bg-silver-band border-b border-white/80 py-14">
+    <div class="max-w-[1120px] mx-auto px-6 sm:px-8">
+      <div class="grid grid-cols-12 gap-5 items-stretch">
+        <div class="col-span-12 lg:col-span-5 rounded-2xl glass-light p-6 flex flex-col justify-center gap-3">
+          <span class="px-3.5 py-1 rounded-full bg-[#E0F2FE] border border-white text-[#0369A1] text-[11px] font-mono uppercase tracking-wider w-fit">01 · Profil Proyek</span>
+          <h2 class="font-headline text-[26px] sm:text-[28px] leading-[1.16] text-[#0F172A]">
+            SILAU — Pencatat <span class="text-[#0284C7]">Transaksi Laundry.</span>
+          </h2>
+          <p class="text-[14px] leading-relaxed text-[#475569] text-pretty">
+            Aplikasi <strong class="text-[#0F172A]">pencatat transaksi laundry</strong> yang <strong class="text-[#0F172A]">sederhana, jelas, dan meminimalkan risiko cucian tertukar</strong>.
+          </p>
+        </div>
+
+        <div class="col-span-12 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+          <div class="rounded-2xl glass-light-tint p-5 flex flex-col justify-start gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono text-[#0369A1] uppercase font-semibold">Kelompok 6</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/85 text-[#0369A1] text-[10.5px] font-medium">Riset s.d. Wireframe</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1 text-center">
+                <span class="py-1 rounded-md bg-[#E0F2FE] border border-[#BAE6FD] font-headline text-[11.5px] text-[#0369A1]">Aura</span>
+                <span class="py-1 rounded-md bg-white/85 border border-white font-headline text-[11.5px] text-[#0F172A]">Dinda</span>
+                <span class="py-1 rounded-md bg-white/85 border border-white font-headline text-[11.5px] text-[#0F172A]">Putri</span>
+                <span class="py-1 rounded-md bg-white/85 border border-white font-headline text-[11.5px] text-[#0F172A]">Ais</span>
+                <span class="py-1 rounded-md bg-white/85 border border-white font-headline text-[11.5px] text-[#0F172A]">Anjun</span>
+            </div>
+            <p class="text-[12.5px] text-[#475569] leading-relaxed">
+              Empathize (wawancara 4 narasumber), Define, Ideate, hingga pra-prototype (IA, Flowchart, Wireflow, Wireframe).
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0F172A] text-white p-5 flex flex-col justify-start gap-4 shadow-md">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono text-[#7DD3FC] uppercase font-semibold">Kontribusi Pribadi</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#38BDF8]/20 text-[#BAE6FD] text-[10.5px] font-medium">Ideate, UI &amp; Test</span>
+            </div>
+            <p class="text-[12.5px] text-[#CBD5E1] leading-relaxed">
+              Mengusulkan ide <strong class="text-white">daftar barang per nota lengkap dengan jumlahnya</strong> untuk cek ulang saat selesai, serta merancang logo, warna, <strong class="text-white">UI Kit - SILAU</strong>, <strong class="text-white">Hi-Fi Prototype</strong>, dan <strong class="text-white">Usability Testing</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASALAH AWAL & TUJUAN PERANCANGAN -->
+  <section class="relative hero-silver-dark text-white overflow-hidden border-y border-white/20 py-16">
+    <div class="pointer-events-none absolute -top-20 right-1/4 w-[380px] h-[380px] rounded-full bg-[#38BDF8]/10 blur-3xl"></div>
+
+    <div class="relative z-10 max-w-[1120px] mx-auto px-6 sm:px-8 grid grid-cols-12 gap-7 items-center">
+      <div class="col-span-12 md:col-span-4 lg:col-span-3 flex items-center justify-center relative">
+        <div class="pointer-events-none absolute w-48 h-48 rounded-full bg-[#38BDF8]/15 blur-2xl"></div>
+        <div class="img-slot relative z-10 w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-white p-2 ring-4 ring-white/25 shadow-[0_24px_48px_-12px_rgba(56,189,248,0.35)] flex items-center justify-center overflow-hidden">
+          <img src="assets/logo-silau.png" alt="Logo Aplikasi SILAU" class="w-full h-full object-contain" onerror="this.parentElement.classList.add('missing')" />
+          <div class="fallback flex-col items-center justify-center text-[#255A82] text-center">
+            <span class="font-headline text-3xl font-bold">SILAU</span>
+            <span class="text-[10px] text-[#475569]">assets/logo-silau.png</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-12 md:col-span-8 lg:col-span-4 flex flex-col gap-3">
+        <span class="text-[11px] font-mono text-[#7DD3FC] uppercase tracking-wider">Masalah Awal &amp; Latar Belakang</span>
+        <h2 class="font-headline text-[28px] sm:text-[32px] leading-tight text-chrome-light">
+          Kenapa SILAU?
+        </h2>
+        <p class="text-[13.5px] text-[#CBD5E1] leading-relaxed text-pretty">
+          Pencatatan pesanan laundry rumahan masih dilakukan manual dengan buku dan nota kertas sehingga rawan salah hitung, menyulitkan pelacakan status cucian, dan memperlambat pelayanan saat ramai. SILAU hadir sebagai <strong class="text-white">pencatat transaksi ringkas yang nyaman digunakan di HP.</strong>
+        </p>
+      </div>
+
+      <div class="col-span-12 lg:col-span-5 rounded-2xl glass-dark p-6 flex flex-col gap-3.5">
+        <p class="font-headline text-title-md text-white">Tujuan Perancangan</p>
+        <div class="flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[#38BDF8]/20 border border-[#7DD3FC]/30 text-[#7DD3FC] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span></span>
+          <div>
+            <p class="font-headline text-label-lg text-white">Pencatatan Cepat Tanpa Tulis Ulang</p>
+            <p class="text-[12.5px] text-[#CBD5E1]">Mencatat kiloan &amp; satuan dalam satu alur dengan hitung harga otomatis.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[#38BDF8]/20 border border-[#7DD3FC]/30 text-[#7DD3FC] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></span>
+          <div>
+            <p class="font-headline text-label-lg text-white">Pantau Status &amp; Cegah Tertukar</p>
+            <p class="text-[12.5px] text-[#CBD5E1]">Memantau status Masuk, Dicuci, Selesai, dan Diantar dalam satu ketukan.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[#38BDF8]/20 border border-[#7DD3FC]/30 text-[#7DD3FC] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span></span>
+          <div>
+            <p class="font-headline text-label-lg text-white">Tampilan Sederhana &amp; Nota Digital</p>
+            <p class="text-[12.5px] text-[#CBD5E1]">Huruf jelas, kontras tinggi, dan nota digital otomatis untuk pemilik usaha.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EMPATHIZE -->
+  <section id="empathize" class="scroll-mt-20 max-w-[1120px] mx-auto px-6 sm:px-8 py-16">
+    <div class="grid grid-cols-12 gap-7 items-stretch">
+      <div class="col-span-12 lg:col-span-4 flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-3.5">
+          <span class="px-3.5 py-1 rounded-full glass-light text-[#0369A1] text-[11px] font-mono uppercase tracking-wider w-fit">02 · Empathize</span>
+          <h2 class="font-headline text-[28px] sm:text-[32px] leading-[1.15] text-[#0F172A]">Memahami Pengguna</h2>
+          <p class="text-[14px] leading-relaxed text-[#475569] text-pretty">
+            Riset dilakukan bersama <strong class="text-[#0F172A]">4 pemilik usaha laundry rumahan (identitas disamarkan menjadi Narasumber 1–4)</strong> untuk memahami kendala pencatatan harian hingga saat pesanan ramai.
+          </p>
+        </div>
+
+        <div class="rounded-2xl glass-light-tint p-5 flex flex-col gap-2.5">
+          <span class="text-[11px] font-mono text-[#0369A1] uppercase">Artefak · Listing Feedback</span>
+          <p class="font-headline text-[15px] text-[#0F172A]">Hasil Wawancara 4 Narasumber</p>
+          <p class="text-[12.5px] text-[#475569] leading-relaxed">Ringkasan wawancara empat narasumber (B.Y., B.P., B.S.U., B.T.) pada tahap Empathize.</p>
+          <a href="https://www.figma.com/design/N7UipRDXqNnNSa90qOFiKW/UI-UX-Kelompok-6_SEMESTER-3?node-id=1049-3&t=sSxa34AkyKUWrI09-4" target="_blank" rel="noopener noreferrer" class="mt-1 w-fit px-3.5 py-1.5 rounded-full bg-white/90 border border-white text-[11.5px] font-label text-[#0369A1] hover:bg-white inline-flex items-center gap-1 transition-colors shadow-xs">
+            <span>Buka di Figma</span>
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-8 flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+          <div class="rounded-2xl glass-light p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-[#E0F2FE] text-[#0369A1] font-mono text-[12px] font-bold flex items-center justify-center">N1</span>
+                <div>
+                  <h3 class="font-headline text-[15px] text-[#0F172A]">Narasumber 1 · B.Y.</h3>
+                  <p class="text-[11px] text-[#64748B]">Pemilik Laundry Rumahan</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/85 font-mono text-[10.5px] text-[#0369A1]">Sejak 2021</span>
+            </div>
+            <p class="text-[13px] text-[#475569] leading-relaxed">Masih mencatat manual, khawatir pakaian pelanggan tertukar, dan ragu HP nyaman menjalankan sistem yang rumit.</p>
+          </div>
+
+          <div class="rounded-2xl glass-light p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-[#FFFBEB] text-[#B45309] font-mono text-[12px] font-bold flex items-center justify-center">N2</span>
+                <div>
+                  <h3 class="font-headline text-[15px] text-[#0F172A]">Narasumber 2 · B.P.</h3>
+                  <p class="text-[11px] text-[#64748B]">Pemilik Laundry Rumahan</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/85 font-mono text-[10.5px] text-[#B45309]">Sejak 2014</span>
+            </div>
+            <p class="text-[13px] text-[#475569] leading-relaxed">Menggunakan buku &amp; nota manual; mencatat manual paling merepotkan saat pesanan ramai.</p>
+          </div>
+
+          <div class="rounded-2xl glass-light p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-[#FEF2F2] text-[#B91C1C] font-mono text-[12px] font-bold flex items-center justify-center">N3</span>
+                <div>
+                  <h3 class="font-headline text-[15px] text-[#0F172A]">Narasumber 3 · B.S.U.</h3>
+                  <p class="text-[11px] text-[#64748B]">Pemilik Laundry Rumahan</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/85 font-mono text-[10.5px] text-[#B91C1C]">Sejak 2003</span>
+            </div>
+            <p class="text-[13px] text-[#475569] leading-relaxed">Faktor usia membuat sistem rumit terasa merepotkan; ingin tampilan sederhana dengan tulisan yang jelas.</p>
+          </div>
+
+          <div class="rounded-2xl glass-light p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-[#ECFDF5] text-[#15803D] font-mono text-[12px] font-bold flex items-center justify-center">N4</span>
+                <div>
+                  <h3 class="font-headline text-[15px] text-[#0F172A]">Narasumber 4 · B.T.</h3>
+                  <p class="text-[11px] text-[#64748B]">Pemilik Laundry Rumahan</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/85 font-mono text-[10.5px] text-[#15803D]">Sejak 2024</span>
+            </div>
+            <p class="text-[13px] text-[#475569] leading-relaxed">Terbiasa menghubungi pelanggan via WhatsApp &amp; pernah mengenal sistem kasir, namun butuh pencatatan lebih praktis.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl hero-silver-dark text-white p-5 mt-2 flex items-center gap-4 shadow-md">
+          <span class="w-10 h-10 rounded-xl bg-[#38BDF8]/20 border border-[#7DD3FC]/40 text-[#7DD3FC] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">insights</span></span>
+          <div>
+            <p class="font-headline text-[14px] text-[#BAE6FD]">Temuan Utama · Ringkasan Wawancara</p>
+            <p class="text-[13px] text-[#E2E8F0] mt-0.5">Mencatat manual paling merepotkan <strong class="text-white">saat ramai</strong>, ada <strong class="text-white">risiko pakaian tertukar</strong>, dan mereka menginginkan <strong class="text-white">tampilan sederhana dengan tulisan jelas</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DEFINE -->
+  <section id="define" class="scroll-mt-20 bg-silver-band border-y border-white/80 py-16">
+    <div class="max-w-[1120px] mx-auto px-6 sm:px-8 flex flex-col gap-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-col items-start gap-2 max-w-xl">
+          <span class="px-3.5 py-1 rounded-full glass-light text-[#0369A1] text-[11px] font-mono uppercase tracking-wider">03 · Define</span>
+          <h2 class="font-headline text-[28px] sm:text-[32px] leading-tight text-[#0F172A]">Sintesis &amp; Rumusan Masalah</h2>
+          <p class="text-[14px] text-[#475569]">Temuan riset diolah menjadi prioritas masalah dan rumusan solusi terarah<br>(<a href="https://www.figma.com/design/N7UipRDXqNnNSa90qOFiKW/UI-UX-Kelompok-6_SEMESTER-3?node-id=0-1&t=bYzZRFyNHYO5yVSn-1" target="_blank" rel="noopener noreferrer" class="text-[#0369A1] font-medium underline underline-offset-2 hover:text-[#0284C7]">Lihat detail di Figma Kelompok</a>).</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 max-w-md lg:justify-end">
+          <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-white text-[11px] font-mono text-[#0369A1]">Affinity Mapping</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-white text-[11px] font-mono text-[#0369A1]">User Persona</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-white text-[11px] font-mono text-[#0369A1]">User Journey Map</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-white text-[11px] font-mono text-[#0369A1]">Competitive Analysis</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-white text-[11px] font-mono text-[#0369A1]">Problem Analysis</span>
+        </div>
+      </div>
+
+      <!-- 3 Masalah Prioritas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl glass-light p-5 flex items-start gap-3.5">
+          <span class="font-headline text-[32px] leading-none text-chrome-dark shrink-0">01</span>
+          <div>
+            <h3 class="font-headline text-[15px] text-[#0F172A]">Pencatatan Manual Berulang</h3>
+            <p class="text-[12.5px] text-[#475569] mt-1 leading-relaxed">Menulis ulang di buku &amp; nota melambatkan pelayanan serta rawan salah hitung saat ramai.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl glass-light p-5 flex items-start gap-3.5">
+          <span class="font-headline text-[32px] leading-none text-chrome-dark shrink-0">02</span>
+          <div>
+            <h3 class="font-headline text-[15px] text-[#0F172A]">Item Satuan &amp; Tertukar</h3>
+            <p class="text-[12.5px] text-[#475569] mt-1 leading-relaxed">Sulit membedakan item satuan &amp; risiko pakaian tertukar berdampak pada kepercayaan pelanggan.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl glass-light p-5 flex items-start gap-3.5">
+          <span class="font-headline text-[32px] leading-none text-chrome-dark shrink-0">03</span>
+          <div>
+            <h3 class="font-headline text-[15px] text-[#0F172A]">Faktor Usia &amp; Kebiasaan</h3>
+            <p class="text-[12.5px] text-[#475569] mt-1 leading-relaxed">Sistem kasir kompleks tidak akan terpakai; pengguna butuh alur sederhana &amp; huruf jelas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persona + Artefak Riset Asli Kelompok -->
+      <div class="grid grid-cols-12 gap-5 items-stretch">
+        <div class="col-span-12 lg:col-span-5 rounded-2xl glass-light-tint p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-[10px] font-mono text-[#0369A1] w-fit">USER PERSONA</span>
+            <h3 class="font-headline text-title-lg text-[#0F172A] mt-1">Pemilik Laundry Rumahan</h3>
+            <p class="text-[12px] text-[#475569]">Bu Yani, Bu Pujiati, Bu Sri Utami, Bu Tini</p>
+          </div>
+
+          <p class="text-[13px] text-[#475569] bg-white/80 rounded-2xl p-3.5 border border-white leading-relaxed">
+            Berdasarkan <strong class="text-[#0F172A]">User Persona</strong> dan <strong class="text-[#0F172A]">Problem Analysis</strong> di Figma kelompok, pengguna membutuhkan pencatatan cucian masuk yang konsisten dan lengkap (nama, tanggal masuk, status, berat/item, dan nota).
+          </p>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="rounded-xl bg-white/75 border border-white p-3">
+              <p class="font-headline text-[12px] text-[#0369A1] mb-1">Goals</p>
+              <p class="text-[11.5px] text-[#475569] leading-snug">Mengelola pesanan teratur, hitung tepat, &amp; selesai sesuai tenggat.</p>
+            </div>
+            <div class="rounded-xl bg-white/75 border border-white p-3">
+              <p class="font-headline text-[12px] text-[#0369A1] mb-1">Product Needed</p>
+              <p class="text-[11.5px] text-[#475569] leading-snug">Pencatatan digital sederhana: kiloan, satuan, status, &amp; nota.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-7 rounded-2xl glass-light p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-[#0F172A]">Artefak Define Kelompok 6</h3>
+            <a href="https://www.figma.com/design/N7UipRDXqNnNSa90qOFiKW/UI-UX-Kelompok-6_SEMESTER-3?node-id=224-2&t=bYzZRFyNHYO5yVSn-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD]/70 text-[11px] font-label text-[#0369A1] inline-flex items-center gap-1 transition-colors">
+              <span>Buka di Figma</span>
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-[#CBD5E1] bg-white flex-1 min-h-[260px]">
+            <iframe
+              class="w-full h-[260px]"
+              src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FN7UipRDXqNnNSa90qOFiKW%2FUI-UX-Kelompok-6_SEMESTER-3%3Fnode-id%3D224-2"
+              allowfullscreen
+              loading="lazy"
+              title="Artefak Define (Problem Analysis) di Figma">
+            </iframe>
+          </div>
+          <p class="text-[12px] text-[#475569]">
+            <strong>Keterangan Artefak:</strong> Pengolahan hasil wawancara ke <em>Affinity Mapping</em>, <em>User Persona</em>, <em>User Journey Map</em>, <em>Competitive</em>, dan <em>Problem Analysis</em>.
+          </p>
+        </div>
+      </div>
+
+      <!-- HMW Spotlight -->
+      <div class="rounded-2xl hero-silver-dark text-white p-6 grid grid-cols-12 gap-6 items-center shadow-lg">
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-2">
+          <span class="text-[11px] font-mono text-[#7DD3FC] uppercase tracking-wider">Masalah yang Diprioritaskan</span>
+          <p class="text-[14px] leading-relaxed text-[#E2E8F0]">
+            Pencatatan manual berulang hanya mengandalkan ketelitian, sehingga pengecekan kelengkapan barang saat cucian selesai sulit dilakukan dan berisiko tertukar.
+          </p>
+        </div>
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-2 lg:pl-6 lg:border-l border-white/15">
+          <span class="text-[11px] font-mono text-[#BAE6FD] uppercase tracking-wider">How Might We (HMW) Kelompok</span>
+          <p class="font-headline text-[16px] leading-relaxed text-white">
+            “Bagaimana kita membantu pemilik laundry memastikan cucian pelanggan tidak tertukar atau terlewat?”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. IDEATE -->
+  <section id="ideate" class="scroll-mt-20 max-w-[1120px] mx-auto px-6 sm:px-8 py-16">
+    <div class="grid grid-cols-12 gap-7 items-stretch">
+      <div class="col-span-12 lg:col-span-6 flex flex-col justify-between gap-4">
+        <div class="flex flex-col items-start gap-2">
+          <span class="px-3.5 py-1 rounded-full glass-light text-[#0369A1] text-[11px] font-mono uppercase tracking-wider">04 · Ideate</span>
+          <h2 class="font-headline text-[28px] sm:text-[32px] leading-tight text-[#0F172A]">Eksplorasi &amp; Pemilihan Ide</h2>
+          <p class="text-[14px] text-[#475569] text-pretty">
+            Kami mengumpulkan ide dari HMW, memilihnya lewat <strong class="text-[#0F172A]">dot voting</strong>, lalu membuat sketsanya (<strong class="text-[#0F172A]">HMW, Prioritization Idea, dan Sketch</strong> · <a href="https://www.figma.com/design/N7UipRDXqNnNSa90qOFiKW/UI-UX-Kelompok-6_SEMESTER-3?node-id=0-1&t=bYzZRFyNHYO5yVSn-1" target="_blank" rel="noopener noreferrer" class="text-[#0369A1] font-medium underline underline-offset-2 hover:text-[#0284C7]">Lihat di Figma Kelompok</a>).
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="rounded-2xl glass-light-tint p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10.5px] text-[#0369A1] font-semibold">Usulan Aura · Cek Kelengkapan</span>
+              <span class="px-2 py-0.5 rounded-full bg-white text-[10px] font-mono text-[#0369A1]">Solusi 01</span>
+            </div>
+            <p class="font-headline text-[14px] text-[#0F172A]">Daftar Barang per Nota &amp; Daftar Selesai</p>
+            <p class="text-[12.5px] text-[#475569]">Daftar barang per nota lengkap dengan jumlahnya yang muncul kembali sebagai daftar selesai saat cucian selesai.</p>
+          </div>
+
+          <div class="rounded-2xl glass-light p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10.5px] text-[#64748B]">Masalah: Pencatatan Manual Berulang</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[10px] font-mono text-[#0369A1]">Solusi 02</span>
+            </div>
+            <p class="font-headline text-[14px] text-[#0F172A]">Form Pencatatan Satu Layar (Kiloan &amp; Satuan)</p>
+            <p class="text-[12.5px] text-[#475569]">Hitung harga dan estimasi selesai otomatis agar pemilik laundry tidak perlu menulis atau menghitung ulang.</p>
+          </div>
+
+          <div class="rounded-2xl glass-light p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10.5px] text-[#64748B]">Masalah: Risiko Tertukar &amp; Cari Nota</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[10px] font-mono text-[#0369A1]">Solusi 03</span>
+            </div>
+            <p class="font-headline text-[14px] text-[#0F172A]">Pencarian Cepat &amp; Status 1 Ketukan</p>
+            <p class="text-[12.5px] text-[#475569]">Pencarian cepat nama/nomor nota, update status (<em>Masuk, Dicuci, Selesai, Diantar</em>), dan nota digital otomatis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-6 rounded-2xl glass-light p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between pb-2 border-b border-white/80">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#F87171]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>
+            <span class="font-headline text-[14px] text-[#0F172A] ml-1.5">Sketch Prioritization Idea</span>
+          </div>
+          <a href="https://www.figma.com/design/N7UipRDXqNnNSa90qOFiKW/UI-UX-Kelompok-6_SEMESTER-3?node-id=403-2&t=bYzZRFyNHYO5yVSn-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD]/70 text-[11px] font-label text-[#0369A1] inline-flex items-center gap-1 transition-colors">
+            <span>Buka di Figma</span>
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-[#CBD5E1] bg-white flex-1 min-h-[290px]">
+          <iframe
+            class="w-full h-[290px]"
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FN7UipRDXqNnNSa90qOFiKW%2FUI-UX-Kelompok-6_SEMESTER-3%3Fnode-id%3D403-2"
+            allowfullscreen
+            loading="lazy"
+            title="Sketch Prioritization Idea di Figma">
+          </iframe>
+        </div>
+        <p class="text-[12px] text-[#475569] leading-relaxed">
+          <strong>Keterangan Artefak:</strong> Pemetaan <strong>HMW 1–5</strong>, <strong>Prioritization Idea</strong>, dan <strong>Sketch Prioritization Idea</strong> untuk memvalidasi tata letak pencatatan cepat sebelum masuk ke tahap pra-prototype.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROTOTYPE -->
+  <section id="prototype" class="scroll-mt-20 relative hero-silver-dark text-white py-16 overflow-hidden">
+    <div class="pointer-events-none select-none absolute inset-x-0 top-2 flex justify-center overflow-hidden" aria-hidden="true">
+      <span class="font-headline text-[120px] sm:text-[190px] leading-none tracking-tight text-white/[0.04]">SILAU</span>
+    </div>
+    <div class="relative z-10 max-w-[1120px] mx-auto px-6 sm:px-8 flex flex-col gap-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-white/15">
+        <div class="flex flex-col items-start gap-2 max-w-2xl">
+          <span class="px-3.5 py-1 rounded-full glass-dark text-[#BAE6FD] text-[11px] font-mono uppercase tracking-wider">05 · Prototype</span>
+          <h2 class="font-headline text-[28px] sm:text-[32px] leading-tight text-white">Perkembangan Desain &amp; Prototipe</h2>
+          <p class="text-[14px] text-[#CBD5E1] text-pretty">
+            Evolusi rancangan dari <strong class="text-white">Information Architecture</strong>, <strong class="text-white">Flowchart &amp; Wireflow</strong>, <strong class="text-white">15 Layar Wireframe Lo-Fi</strong>, <strong class="text-white">UI Kit - SILAU</strong>, hingga <strong class="text-white">High-Fidelity Prototype (25 Layar)</strong>.
+          </p>
+        </div>
+        <a href="https://www.figma.com/design/N7UipRDXqNnNSa90qOFiKW/UI-UX-Kelompok-6_SEMESTER-3?node-id=1028-2&t=bYzZRFyNHYO5yVSn-4" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full glass-dark hover:bg-white/20 text-[12px] font-label text-[#BAE6FD] inline-flex items-center gap-1.5 transition-colors">
+          <span>Buka di Figma</span>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+
+      <!-- 5 Tahap Perkembangan Desain -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-center">
+        <div class="rounded-2xl glass-dark p-3.5 flex flex-col items-center gap-2">
+          <div class="w-full h-14 rounded-lg bg-[#0B1120]/60 border border-white/10 flex items-center justify-center p-2">
+            <svg viewBox="0 0 80 40" class="w-full h-full" fill="none" aria-hidden="true">
+              <rect x="28" y="3" width="24" height="9" rx="2" fill="#38BDF8" fill-opacity="0.35" stroke="#7DD3FC" stroke-width="1"></rect>
+              <path d="M40 12 V19 M14 19 H66 M14 19 V24 M40 19 V24 M66 19 V24" stroke="#94A3B8" stroke-width="1"></path>
+              <rect x="4" y="24" width="20" height="10" rx="2" fill="rgba(255,255,255,0.12)" stroke="#CBD5E1" stroke-width="0.8"></rect>
+              <rect x="30" y="24" width="20" height="10" rx="2" fill="rgba(255,255,255,0.12)" stroke="#CBD5E1" stroke-width="0.8"></rect>
+              <rect x="56" y="24" width="20" height="10" rx="2" fill="rgba(255,255,255,0.12)" stroke="#CBD5E1" stroke-width="0.8"></rect>
+            </svg>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[#BAE6FD]/20 text-[#BAE6FD] font-mono text-[10px]">Tahap 01</span>
+          <p class="font-headline text-[13px] text-white">Information Architecture</p>
+          <p class="text-[11px] text-[#CBD5E1]">Struktur menu &amp; hierarki fitur</p>
+        </div>
+
+        <div class="rounded-2xl glass-dark p-3.5 flex flex-col items-center gap-2">
+          <div class="w-full h-14 rounded-lg bg-[#0B1120]/60 border border-white/10 flex items-center justify-center p-2">
+            <svg viewBox="0 0 80 40" class="w-full h-full" fill="none" aria-hidden="true">
+              <rect x="3" y="14" width="16" height="12" rx="3" fill="rgba(255,255,255,0.14)" stroke="#CBD5E1" stroke-width="0.9"></rect>
+              <path d="M19 20 H29" stroke="#7DD3FC" stroke-width="1.2"></path>
+              <polygon points="40,10 50,20 40,30 30,20" fill="#38BDF8" fill-opacity="0.28" stroke="#7DD3FC" stroke-width="1"></polygon>
+              <path d="M50 20 H60" stroke="#7DD3FC" stroke-width="1.2"></path>
+              <rect x="61" y="14" width="16" height="12" rx="6" fill="#34D399" fill-opacity="0.25" stroke="#6EE7B7" stroke-width="0.9"></rect>
+            </svg>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[#BAE6FD]/20 text-[#BAE6FD] font-mono text-[10px]">Tahap 02</span>
+          <p class="font-headline text-[13px] text-white">Flowchart &amp; Wireflow</p>
+          <p class="text-[11px] text-[#CBD5E1]">Alur pencatatan hingga nota</p>
+        </div>
+
+        <div class="rounded-2xl glass-dark p-3.5 flex flex-col items-center gap-2">
+          <div class="w-full h-14 rounded-lg bg-[#0B1120]/60 border border-white/10 flex items-center justify-center p-2">
+            <svg viewBox="0 0 80 40" class="w-full h-full" fill="none" aria-hidden="true">
+              <rect x="24" y="3" width="32" height="34" rx="4" fill="rgba(255,255,255,0.08)" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"></rect>
+              <rect x="28" y="8" width="24" height="6" rx="1.5" fill="rgba(226,232,240,0.25)"></rect>
+              <rect x="28" y="17" width="11" height="8" rx="1.5" fill="rgba(226,232,240,0.18)"></rect>
+              <rect x="41" y="17" width="11" height="8" rx="1.5" fill="rgba(226,232,240,0.18)"></rect>
+              <rect x="28" y="28" width="24" height="5" rx="1.5" fill="#7DD3FC" fill-opacity="0.35"></rect>
+            </svg>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[#BAE6FD]/20 text-[#BAE6FD] font-mono text-[10px]">Tahap 03</span>
+          <p class="font-headline text-[13px] text-white">Wireframe Lo-Fi</p>
+          <p class="text-[11px] text-[#CBD5E1]">15 layar kerangka dasar</p>
+        </div>
+
+        <div class="rounded-2xl glass-dark p-3.5 flex flex-col items-center gap-2">
+          <div class="w-full h-14 rounded-lg bg-[#0B1120]/60 border border-white/10 flex items-center justify-center p-2">
+            <svg viewBox="0 0 80 40" class="w-full h-full" fill="none" aria-hidden="true">
+              <circle cx="16" cy="14" r="6" fill="#255A82" stroke="#FFFFFF" stroke-width="0.8"></circle>
+              <circle cx="30" cy="14" r="6" fill="#91CEF4" stroke="#FFFFFF" stroke-width="0.8"></circle>
+              <circle cx="44" cy="14" r="6" fill="#FFFFFF"></circle>
+              <rect x="10" y="25" width="38" height="8" rx="4" fill="#38BDF8" fill-opacity="0.35" stroke="#BAE6FD" stroke-width="0.8"></rect>
+              <text x="64" y="23" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="bold">Aa</text>
+            </svg>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[#BAE6FD]/20 text-[#BAE6FD] font-mono text-[10px]">Tahap 04</span>
+          <p class="font-headline text-[13px] text-white">UI Kit - SILAU</p>
+          <p class="text-[11px] text-[#CBD5E1]">Logo, warna, &amp; komponen</p>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1 rounded-2xl bg-gradient-to-br from-[#FFFFFF] via-[#E2E8F0] to-[#BAE6FD] text-[#0F172A] p-3.5 flex flex-col items-center gap-2 shadow-[0_16px_36px_rgba(186,230,253,0.28)]">
+          <div class="w-full h-14 rounded-lg bg-[#0F172A]/10 border border-[#0F172A]/15 flex items-center justify-center p-2">
+            <svg viewBox="0 0 80 40" class="w-full h-full" fill="none" aria-hidden="true">
+              <rect x="22" y="3" width="36" height="34" rx="5" fill="#0F172A" stroke="#0369A1" stroke-width="1.2"></rect>
+              <rect x="26" y="7" width="28" height="7" rx="2" fill="#38BDF8"></rect>
+              <rect x="26" y="16" width="13" height="9" rx="2" fill="#E2E8F0"></rect>
+              <rect x="41" y="16" width="13" height="9" rx="2" fill="#BAE6FD"></rect>
+              <rect x="26" y="27" width="28" height="6" rx="2" fill="#255A82"></rect>
+            </svg>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[#0F172A]/15 text-[#0F172A] font-mono text-[10px] font-bold">Tahap 05</span>
+          <p class="font-headline text-[13px]">Hi-Fi Prototype</p>
+          <p class="text-[11px] text-[#0F172A]/80 font-medium">25 layar interaktif Figma</p>
+        </div>
+      </div>
+
+      <!-- Skenario Utama -->
+      <div class="rounded-2xl glass-dark p-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-headline text-title-md text-white">1 Skenario Utama: Mencatat Transaksi Cucian Baru hingga Nota Terbuat</h3>
+            <p class="text-[12px] text-[#CBD5E1]">Alur layar: Beranda → Form Cuci Kiloan / Satuan → Jadwal Antar-Jemput (opsional) → Pencatatan Pembayaran → Detail Nota &amp; Daftar Cucian.</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono text-[#BAE6FD]">25 Layar Hi-Fi</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3 text-center">
+            <span class="w-6 h-6 rounded-full bg-[#BAE6FD]/20 text-[#BAE6FD] font-mono text-[11px] font-bold inline-flex items-center justify-center mb-1">1</span>
+            <p class="font-headline text-label-md text-white">Beranda</p>
+            <p class="text-[11px] text-[#CBD5E1]">Pilih Cucian Baru</p>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3 text-center">
+            <span class="w-6 h-6 rounded-full bg-[#BAE6FD]/20 text-[#BAE6FD] font-mono text-[11px] font-bold inline-flex items-center justify-center mb-1">2</span>
+            <p class="font-headline text-label-md text-white">Form Cuci</p>
+            <p class="text-[11px] text-[#CBD5E1]">Kiloan / Satuan</p>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3 text-center">
+            <span class="w-6 h-6 rounded-full bg-[#BAE6FD]/20 text-[#BAE6FD] font-mono text-[11px] font-bold inline-flex items-center justify-center mb-1">3</span>
+            <p class="font-headline text-label-md text-white">Jadwal</p>
+            <p class="text-[11px] text-[#CBD5E1]">Antar-Jemput (Opsional)</p>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3 text-center">
+            <span class="w-6 h-6 rounded-full bg-[#BAE6FD]/20 text-[#BAE6FD] font-mono text-[11px] font-bold inline-flex items-center justify-center mb-1">4</span>
+            <p class="font-headline text-label-md text-white">Pembayaran</p>
+            <p class="text-[11px] text-[#CBD5E1]">Catat Transaksi</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 rounded-xl bg-gradient-to-br from-[#E2E8F0] to-[#BAE6FD] text-[#0F172A] p-3 text-center shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-[#0F172A]/15 text-[#0F172A] font-mono text-[11px] font-bold inline-flex items-center justify-center mb-1">5</span>
+            <p class="font-headline text-label-md">Nota &amp; Daftar</p>
+            <p class="text-[11px] text-[#0F172A]/80">Detail Nota Otomatis</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Identitas Visual & UI Kit -->
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-headline text-title-lg text-white">Identitas Visual &amp; UI Kit - SILAU</h3>
+          <a href="https://www.figma.com/design/cXD6vedRmlOb300ltHisAd/SILAU---Aura-s?node-id=295-4055&t=p555dU2dR02QED0k-4" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full glass-dark hover:bg-white/20 text-[11.5px] font-label text-[#BAE6FD] inline-flex items-center gap-1.5 transition-colors">
+            <span>Buka di Figma</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl glass-dark p-5 flex flex-col gap-3.5">
+            <div class="flex items-center gap-3">
+              <div class="img-slot w-11 h-11 rounded-full bg-white p-0.5 border border-white/40 shrink-0 flex items-center justify-center overflow-hidden">
+                <img src="assets/logo-silau.png" alt="Logo SILAU" class="w-full h-full object-contain" onerror="this.parentElement.classList.add('missing')" />
+                <span class="fallback text-[#255A82] font-bold text-xs">S</span>
+              </div>
+              <div>
+                <h4 class="font-headline text-title-md text-white">Logo &amp; Warna SILAU</h4>
+                <p class="text-[11px] text-[#BAE6FD]">Baju + Air membentuk huruf “S”</p>
+              </div>
+            </div>
+            <p class="text-[12px] text-[#CBD5E1] leading-relaxed">
+              <strong class="text-white">Biru</strong> melambangkan kesegaran air dan <strong class="text-white">Putih</strong> melambangkan mesin cuci serta kebersihan.
+            </p>
+            <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-mono text-[#CBD5E1]">
+              <div><div class="h-9 rounded-lg bg-[#255A82] border border-white/20 mb-1"></div>Biru Air</div>
+              <div><div class="h-9 rounded-lg bg-[#91CEF4] border border-white/20 mb-1"></div>Sky</div>
+              <div><div class="h-9 rounded-lg bg-[#FFFFFF] border border-white/20 mb-1"></div>Putih Bersih</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl glass-dark p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-headline text-title-md text-white">Typography</h4>
+              <span class="font-headline text-[24px] leading-none text-[#7DD3FC]/80">Aa</span>
+            </div>
+            <div>
+              <p class="text-[11px] text-[#94A3B8]">Lexend · Headline &amp; Body</p>
+              <p class="font-headline text-title-lg text-white">Daftar Cucian</p>
+              <p class="text-body-md text-[#CBD5E1]">Huruf jelas &amp; kontras untuk pengguna berbagai usia.</p>
+            </div>
+            <div class="pt-2.5 border-t border-white/10">
+              <p class="text-[11px] text-[#94A3B8]">Red Hat Mono · Nota &amp; Harga</p>
+              <p class="font-mono text-title-md text-[#91CEF4] tabular-nums">#0041 · Rp 44.000</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl glass-dark p-5 flex flex-col justify-between gap-3">
+            <div>
+              <h4 class="font-headline text-title-md text-white">Foundation &amp; Komponen</h4>
+              <p class="text-[12px] text-[#CBD5E1] mt-1">Radius konsisten, spacing kelipatan <strong class="text-white">8 px</strong>, dan target sentuh min <strong class="text-white">48×48 px</strong>.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[12px]">
+              <span class="py-2 rounded-lg bg-[#255A82] text-white text-center font-label shadow-sm">Simpan &amp; Nota</span>
+              <span class="py-2 rounded-lg bg-white text-[#255A82] text-center font-label shadow-sm">Detail Nota</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#DCEFFB] text-[#42474F] font-medium">Masuk</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FEF9C3] text-[#713F12] font-medium">Dicuci</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] font-medium">Selesai</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#0369A1] font-medium">Diantar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Layar Pilihan (Screenshot Asli Figma SILAU) -->
+      <div class="relative flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-headline text-title-lg text-white">High-Fidelity Prototype — 5 Layar Pilihan (dari 25 Layar)</h3>
+            <p class="text-[12px] text-[#CBD5E1]">Tangkapan layar asli desain SILAU di Figma untuk skenario pencatatan transaksi hingga nota terbuat.</p>
+          </div>
+          <a href="https://www.figma.com/proto/cXD6vedRmlOb300ltHisAd/SILAU---Aura-s?node-id=229-582&p=f&t=96SH4DwMvs9j0NWV-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=229%3A582" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-gradient-to-r from-[#FFFFFF] to-[#BAE6FD] text-[#0F172A] text-[12px] font-label inline-flex items-center gap-1.5 shadow-sm hover:brightness-105 transition-all">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            <span>Buka Prototype Figma</span>
+          </a>
+        </div>
+
+        <div class="relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-full rounded-[24px] bg-[#1E293B] p-1.5 phone-frame">
+              <div class="img-slot rounded-[18px] overflow-hidden w-full aspect-[9/19.5] bg-white flex items-center justify-center">
+                <img src="assets/screen-welcome.png" alt="Layar Selamat Datang SILAU" class="w-full h-full object-cover object-top" onerror="this.parentElement.classList.add('missing')" />
+                <div class="fallback flex-col items-center text-center p-3 text-[#475569] text-[11px]">
+                  <span class="font-bold text-[#255A82]">1. Selamat Datang</span>
+                  <span class="mt-1"><code>assets/screen-welcome.png</code></span>
+                </div>
+              </div>
+            </div>
+            <p class="text-label-md text-white">1. Selamat Datang</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-full rounded-[24px] bg-[#1E293B] p-1.5 phone-frame">
+              <div class="img-slot rounded-[18px] overflow-hidden w-full aspect-[9/19.5] bg-white flex items-center justify-center">
+                <img src="assets/screen-beranda.png" alt="Layar Beranda SILAU" class="w-full h-full object-cover object-top" onerror="this.parentElement.classList.add('missing')" />
+                <div class="fallback flex-col items-center text-center p-3 text-[#475569] text-[11px]">
+                  <span class="font-bold text-[#255A82]">2. Beranda</span>
+                  <span class="mt-1"><code>assets/screen-beranda.png</code></span>
+                </div>
+              </div>
+            </div>
+            <p class="text-label-md text-white">2. Beranda</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-full rounded-[24px] bg-[#1E293B] p-1.5 phone-frame">
+              <div class="img-slot rounded-[18px] overflow-hidden w-full aspect-[9/19.5] bg-white flex items-center justify-center">
+                <img src="assets/screen-form.png" alt="Layar Form Cuci SILAU" class="w-full h-full object-cover object-top" onerror="this.parentElement.classList.add('missing')" />
+                <div class="fallback flex-col items-center text-center p-3 text-[#475569] text-[11px]">
+                  <span class="font-bold text-[#255A82]">3. Form Cuci</span>
+                  <span class="mt-1"><code>assets/screen-form.png</code></span>
+                </div>
+              </div>
+            </div>
+            <p class="text-label-md text-white">3. Form Cuci</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-full rounded-[24px] bg-[#1E293B] p-1.5 phone-frame">
+              <div class="img-slot rounded-[18px] overflow-hidden w-full aspect-[9/19.5] bg-white flex items-center justify-center">
+                <img src="assets/screen-daftar.png" alt="Layar Daftar Cucian SILAU" class="w-full h-full object-cover object-top" onerror="this.parentElement.classList.add('missing')" />
+                <div class="fallback flex-col items-center text-center p-3 text-[#475569] text-[11px]">
+                  <span class="font-bold text-[#255A82]">4. Daftar Cucian</span>
+                  <span class="mt-1"><code>assets/screen-daftar.png</code></span>
+                </div>
+              </div>
+            </div>
+            <p class="text-label-md text-white">4. Daftar Cucian</p>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1 flex flex-col items-center gap-3">
+            <div class="w-full max-w-[200px] sm:max-w-none rounded-[24px] bg-[#1E293B] p-1.5 phone-frame">
+              <div class="img-slot rounded-[18px] overflow-hidden w-full aspect-[9/19.5] bg-white flex items-center justify-center">
+                <img src="assets/screen-nota.png" alt="Layar Detail Nota SILAU" class="w-full h-full object-cover object-top" onerror="this.parentElement.classList.add('missing')" />
+                <div class="fallback flex-col items-center text-center p-3 text-[#475569] text-[11px]">
+                  <span class="font-bold text-[#255A82]">5. Detail Nota</span>
+                  <span class="mt-1"><code>assets/screen-nota.png</code></span>
+                </div>
+              </div>
+            </div>
+            <p class="text-label-md text-white">5. Detail Nota</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alasan Keputusan Desain -->
+      <div class="rounded-2xl glass-dark p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div class="rounded-xl bg-white/5 border border-white/15 p-4 flex flex-col gap-1.5">
+          <span class="text-[10.5px] font-mono text-[#7DD3FC] uppercase">Keputusan Desain 01 · Form Cuci Satuan</span>
+          <p class="font-headline text-label-lg text-white">Ikon Jelas &amp; Tanpa Pilihan Ukuran</p>
+          <p class="text-[12.5px] text-[#CBD5E1] leading-relaxed">
+            Barang ditampilkan dengan ikon dan harga satuan yang jelas, tombol jumlah besar, kartu ringkasan total, serta <strong class="text-white">sengaja tanpa pilihan ukuran</strong> agar alur input tetap ringkas.
+          </p>
+        </div>
+        <div class="rounded-xl bg-white/5 border border-white/15 p-4 flex flex-col gap-1.5">
+          <span class="text-[10.5px] font-mono text-[#BAE6FD] uppercase">Keputusan Desain 02 · Cek Kelengkapan Nota</span>
+          <p class="font-headline text-label-lg text-white">Daftar Barang per Nota &amp; Daftar Centang</p>
+          <p class="text-[12.5px] text-[#CBD5E1] leading-relaxed">
+            Menampilkan <strong class="text-white">daftar barang per nota lengkap dengan jumlahnya</strong> untuk dicek ulang saat cucian selesai, sehingga mencegah pakaian tertukar atau terlewat.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TEST -->
+  <section id="test" class="scroll-mt-20 max-w-[1120px] mx-auto px-6 sm:px-8 py-16 flex flex-col gap-7">
+    <div class="flex flex-col items-start gap-2 max-w-2xl">
+      <span class="px-3.5 py-1 rounded-full glass-light text-[#0369A1] text-[11px] font-mono uppercase tracking-wider">06 · Test</span>
+      <h2 class="font-headline text-[28px] sm:text-[32px] leading-tight text-[#0F172A]">Usability Testing &amp; Evaluasi (SUS)</h2>
+      <p class="text-[14px] text-[#475569]">Pengujian dilakukan kepada <strong class="text-[#0F172A]">2 responden (identitas disamarkan)</strong> menggunakan 4 skenario tugas dan kuesioner <strong class="text-[#0F172A]">SUS</strong> melalui Google Form.</p>
+    </div>
+
+    <!-- Row 1: 2 Kartu Tester -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="rounded-2xl glass-light p-5 flex flex-col sm:flex-row items-center gap-5">
+        <div class="img-slot w-full sm:w-44 h-52 rounded-2xl bg-white ring-4 ring-white shadow-md overflow-hidden shrink-0 flex items-center justify-center">
+          <img src="assets/tester-1.jpg" alt="Dokumentasi Tester 1 (T.M.L.)" class="w-full h-full object-cover" onerror="this.parentElement.classList.add('missing')" />
+          <div class="fallback flex-col items-center justify-center text-[#0369A1] text-center p-3">
+            <span class="material-symbols-outlined text-[40px] opacity-70" aria-hidden="true">person</span>
+            <span class="font-mono text-[11px] mt-1">assets/tester-1.jpg</span>
+          </div>
+        </div>
+        <div class="flex-1 flex flex-col gap-2 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#0369A1] font-mono text-[11px] font-semibold">Responden 1</span>
+            <span class="px-3 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] font-mono text-[12px] font-bold">SUS 95</span>
+          </div>
+          <h3 class="font-headline text-[19px] text-[#0F172A]">Inisial T.M.L.</h3>
+          <p class="text-[13px] text-[#475569] leading-relaxed">20 tahun · Mahasiswa · Belum pernah menggunakan aplikasi layanan/laundry online.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl glass-light p-5 flex flex-col sm:flex-row items-center gap-5">
+        <div class="img-slot w-full sm:w-44 h-52 rounded-2xl bg-white ring-4 ring-white shadow-md overflow-hidden shrink-0 flex items-center justify-center">
+          <img src="assets/tester-2.jpg" alt="Dokumentasi Tester 2 (L.W.Z.)" class="w-full h-full object-cover" onerror="this.parentElement.classList.add('missing')" />
+          <div class="fallback flex-col items-center justify-center text-[#0369A1] text-center p-3">
+            <span class="material-symbols-outlined text-[40px] opacity-70" aria-hidden="true">person</span>
+            <span class="font-mono text-[11px] mt-1">assets/tester-2.jpg</span>
+          </div>
+        </div>
+        <div class="flex-1 flex flex-col gap-2 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#0369A1] font-mono text-[11px] font-semibold">Responden 2</span>
+            <span class="px-3 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] font-mono text-[12px] font-bold">SUS 82,5</span>
+          </div>
+          <h3 class="font-headline text-[19px] text-[#0F172A]">Inisial L.W.Z.</h3>
+          <p class="text-[13px] text-[#475569] leading-relaxed">19 tahun · Mahasiswa · Belum pernah menggunakan aplikasi layanan/laundry online.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: SUS Gauge + 4 Skenario Tugas Pengujian -->
+    <div class="grid grid-cols-12 gap-5 items-stretch">
+      <div class="col-span-12 lg:col-span-5 rounded-2xl hero-silver-dark text-white border border-white/40 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.45)] p-6 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-headline text-title-md text-white">Rata-rata Skor SUS</span>
+          <span class="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#14532D] font-label text-[11.5px]">Grade A · Sangat Baik</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center py-2">
+          <div class="relative w-48 h-28 flex items-end justify-center">
+            <svg viewBox="0 0 160 92" class="w-full h-full overflow-visible" aria-hidden="true">
+              <defs>
+                <linearGradient id="susGaugeGrad" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E2E8F0"></stop>
+                  <stop offset="55%" stop-color="#7DD3FC"></stop>
+                  <stop offset="100%" stop-color="#34D399"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M 16 80 A 64 64 0 0 1 144 80" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="12" stroke-linecap="round"></path>
+              <path d="M 16 80 A 64 64 0 0 1 144 80" fill="none" stroke="url(#susGaugeGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="178.4 201.1"></path>
+            </svg>
+            <div class="absolute bottom-1 flex flex-col items-center leading-none">
+              <span class="font-headline text-[34px] text-chrome-light tabular-nums">88,75</span>
+              <span class="font-mono text-[11px] text-[#94A3B8] mt-1">dari 100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between text-[11px] font-mono text-[#CBD5E1] pt-3 border-t border-white/15">
+          <span>0 · Poor</span><span>68 · Acceptable</span><span class="text-[#7DD3FC] font-semibold">88,75 · Grade A</span>
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-7 rounded-2xl glass-light p-6 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-md text-[#0F172A]">4 Skenario Tugas Pengujian</h3>
+          <span class="text-[11px] font-mono text-[#0369A1]">2 Responden · SUS Google Form</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-white/80 border border-white p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10.5px] text-[#0369A1] font-semibold">Tugas 01</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] text-[10px] font-medium">Dipahami</span>
+            </div>
+            <p class="font-headline text-[14px] text-[#0F172A]">Onboarding &amp; Login</p>
+            <p class="text-[11.5px] text-[#475569]">Masuk akun hingga melihat panduan singkat.</p>
+          </div>
+          <div class="rounded-xl bg-white/80 border border-white p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10.5px] text-[#0369A1] font-semibold">Tugas 02</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] text-[10px] font-medium">Dipahami</span>
+            </div>
+            <p class="font-headline text-[14px] text-[#0F172A]">Mencatat Cucian</p>
+            <p class="text-[11.5px] text-[#475569]">Input lewat Form Cuci Kiloan / Satuan.</p>
+          </div>
+          <div class="rounded-xl bg-white/80 border border-white p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10.5px] text-[#0369A1] font-semibold">Tugas 03</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] text-[10px] font-medium">Dipahami</span>
+            </div>
+            <p class="font-headline text-[14px] text-[#0F172A]">Antar-Jemput</p>
+            <p class="text-[11.5px] text-[#475569]">Mengisi alamat &amp; jadwal antar-jemput.</p>
+          </div>
+          <div class="rounded-xl bg-white/80 border border-white p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10.5px] text-[#0369A1] font-semibold">Tugas 04</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] text-[10px] font-medium">Dipahami</span>
+            </div>
+            <p class="font-headline text-[14px] text-[#0F172A]">Daftar Cucian &amp; Nota</p>
+            <p class="text-[11.5px] text-[#475569]">Pantau status &amp; cek Detail Nota.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Masukan 2 Responden + Usulan Perbaikan -->
+    <div class="grid grid-cols-12 gap-5 items-stretch">
+      <div class="col-span-12 lg:col-span-5 rounded-2xl glass-light p-5 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-[16px] text-[#0F172A]">Masukan Responden</h3>
+          <span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-[10px] font-label">Usulan Perbaikan</span>
+        </div>
+        <ul class="flex flex-col gap-2 text-[12.5px] text-[#475569]">
+          <li><strong class="text-[#0F172A]">Responden 1 (T.M.L.):</strong> Memperjelas arah navigasi beberapa tombol pada prototype.</li>
+          <li><strong class="text-[#0F172A]">Responden 2 (L.W.Z.):</strong> Menambahkan halaman yang terintegrasi dengan 3 card <em>“Ringkasan hari ini”</em>.</li>
+        </ul>
+        <div class="rounded-xl bg-[#E0F2FE]/70 border border-white p-3 text-[12px] text-[#0F172A]">
+          <strong class="text-[#0369A1]">Usulan Perbaikan (Belum Diterapkan di Figma):</strong> Merapikan arah navigasi tombol dan menghubungkan 3 card <em>“Ringkasan hari ini”</em> ke halaman detail.
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-7 rounded-2xl glass-light-tint p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-[16px] text-[#0F172A]">Desain Sebelum &amp; Sesudah (Usulan)</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-white/85 text-[#0369A1] text-[10.5px] font-mono">Kartu “Ringkasan hari ini”</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-stretch flex-1">
+          <div class="sm:col-span-5 rounded-xl bg-[#FEF2F2]/90 border border-[#FECACA] p-3.5 flex flex-col justify-between gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B] text-[10px] font-label">Sebelum</span>
+              <span class="text-[9.5px] font-mono text-[#991B1B]">Statis</span>
+            </div>
+            <div class="bg-white/90 rounded-lg p-2 border border-[#FECACA] grid grid-cols-3 gap-1 text-center text-[8px] opacity-80">
+              <div class="bg-[#F1F5F9] rounded py-1.5"><p class="font-bold text-[10px] text-[#475569]">2</p><p class="text-[#64748B]">Masuk</p></div>
+              <div class="bg-[#F1F5F9] rounded py-1.5"><p class="font-bold text-[10px] text-[#475569]">1</p><p class="text-[#64748B]">Proses</p></div>
+              <div class="bg-[#F1F5F9] rounded py-1.5"><p class="font-bold text-[10px] text-[#475569]">1</p><p class="text-[#64748B]">Selesai</p></div>
+            </div>
+            <p class="text-[11.5px] text-[#475569] leading-snug">Hanya menampilkan angka statis &amp; arah tombol masih membingungkan.</p>
+          </div>
+
+          <div class="sm:col-span-1 flex items-center justify-center text-[#0284C7] font-bold text-[18px]">→</div>
+
+          <div class="sm:col-span-5 rounded-xl bg-[#ECFDF5]/90 border border-[#A7F3D0] p-3.5 flex flex-col justify-between gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] text-[10px] font-label">Sesudah (Usulan)</span>
+              <span class="text-[9.5px] font-mono text-[#15803D]">Interaktif</span>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-[#7DD3FC] shadow-xs grid grid-cols-3 gap-1 text-center text-[8px]">
+              <div class="bg-[#E0F2FE] rounded py-1.5 ring-1 ring-[#38BDF8]/40"><p class="font-bold text-[10px] text-[#0369A1]">2</p><p class="text-[#0369A1] font-medium">Masuk</p></div>
+              <div class="bg-[#FEF9C3] rounded py-1.5 ring-1 ring-[#FBBF24]/40"><p class="font-bold text-[10px] text-[#92400E]">1</p><p class="text-[#92400E] font-medium">Proses</p></div>
+              <div class="bg-[#DCFCE7] rounded py-1.5 ring-1 ring-[#34D399]/40"><p class="font-bold text-[10px] text-[#14532D]">1</p><p class="text-[#14532D] font-medium">Selesai</p></div>
+            </div>
+            <p class="text-[11.5px] text-[#475569] leading-snug">Ketiga kartu terintegrasi sehingga dapat diklik langsung menuju Daftar Cucian.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. REFLEKSI DAN HASIL AKHIR -->
+  <section id="refleksi" class="scroll-mt-20 bg-silver-band border-t border-white/80 py-16">
+    <div class="max-w-[1120px] mx-auto px-6 sm:px-8 flex flex-col gap-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-white/80">
+        <div class="flex flex-col items-start gap-2">
+          <span class="px-3.5 py-1 rounded-full glass-light text-[#0369A1] text-[11px] font-mono uppercase tracking-wider">07 · Refleksi &amp; Hasil Akhir</span>
+          <h2 class="font-headline text-[28px] sm:text-[32px] leading-tight text-[#0F172A]">Pembelajaran &amp; Keputusan Desain</h2>
+          <p class="text-[14px] text-[#475569]">Perancangan SILAU menjawab kebutuhan pencatatan transaksi laundry dengan alur sederhana (rata-rata SUS 88,75/100).</p>
+        </div>
+        <span class="px-3 py-1 rounded-full glass-light text-[11px] font-mono text-[#0369A1]">3 Poin Refleksi</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl glass-light p-6 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-[28px] leading-none text-chrome-dark">01</span>
+            <span class="text-[10.5px] font-mono text-[#0369A1] uppercase">Ringkasan Hasil</span>
+          </div>
+          <h3 class="font-headline text-title-md text-[#0F172A]">25 Layar &amp; SUS 88,75</h3>
+          <p class="text-body-md text-[#475569] leading-relaxed">SILAU menghasilkan <strong class="text-[#0F172A]">25 layar</strong> yang membantu pencatatan transaksi laundry secara ringkas dengan rata-rata skor <strong class="text-[#0F172A]">SUS 88,75 / 100</strong>.</p>
+        </div>
+
+        <div class="rounded-2xl glass-light-tint p-6 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-[28px] leading-none text-chrome-dark">02</span>
+            <span class="text-[10.5px] font-mono text-[#0369A1] uppercase">Keputusan Desain</span>
+          </div>
+          <h3 class="font-headline text-title-md text-[#0F172A]">Ringkas &amp; Tanpa Pilih Ukuran</h3>
+          <p class="text-body-md text-[#475569] leading-relaxed">Mempertahankan pencatat transaksi yang ringkas—<strong class="text-[#0F172A]">tanpa pilihan ukuran di Form Cuci Satuan</strong>—terbukti memudahkan pengguna saat mencatat pesanan.</p>
+        </div>
+
+        <div class="rounded-2xl glass-light p-6 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-[28px] leading-none text-chrome-dark">03</span>
+            <span class="text-[10.5px] font-mono text-[#0369A1] uppercase">Prioritas Berikutnya</span>
+          </div>
+          <h3 class="font-headline text-title-md text-[#0F172A]">Navigasi &amp; Integrasi Card</h3>
+          <p class="text-body-md text-[#475569] leading-relaxed">Memperjelas arah tombol dan mengintegrasikan <strong class="text-[#0F172A]">3 card “Ringkasan hari ini”</strong> ke halaman detail menjadi prioritas penyempurnaan berikutnya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Author Profile Footer -->
+  <footer class="relative hero-silver-dark text-white py-14 px-6 sm:px-8 overflow-hidden">
+    <div class="max-w-[1120px] mx-auto">
+      <div class="rounded-3xl glass-dark p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+          <div class="img-slot w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white/10 ring-4 ring-white/40 shadow-2xl shrink-0 overflow-hidden flex items-center justify-center">
+            <img src="assets/foto-penyusun.jpg" alt="Foto Profil Aura Ayu Wardhani" class="w-full h-full object-cover" onerror="this.parentElement.classList.add('missing')" />
+            <span class="fallback font-headline text-2xl text-white">AAW</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-mono text-[#7DD3FC] uppercase tracking-wider">Profil Penyusun</span>
+            <h3 class="font-headline text-[22px] sm:text-[24px] text-chrome-light">Aura Ayu Wardhani</h3>
+            <p class="text-[13.5px] text-[#CBD5E1]">254311036 · D4 Teknologi Rekayasa Perangkat Lunak</p>
+            <p class="text-[12.5px] text-[#94A3B8]">Politeknik Negeri Madiun</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/whosaraywrdn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm8.75 2.25a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/aura-ayu-wardhani-6b3025382" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
+          </a>
+          <a href="https://github.com/araywrdn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['profil', 'empathize', 'define', 'ideate', 'prototype', 'test', 'refleksi']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            const active = link.getAttribute('href') === '#' + entry.target.id;
+            link.classList.toggle('text-white', active);
+            link.classList.toggle('font-medium', active);
+          });
+        });
+      },
+      { rootMargin: '-30% 0px -55% 0px' }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+
+</body>
+</html>
