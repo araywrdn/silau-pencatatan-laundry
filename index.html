@@ -186,6 +186,50 @@
       section { overflow-wrap: anywhere; }
       header .max-w-\[1120px\] { gap: .75rem; }
     }
+
+    /* ===== EFEK KOTAK GELAP ===== */
+    .dark-fx { position: relative; transition: transform .35s ease, box-shadow .35s ease; }
+    .dark-fx::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+      background: linear-gradient(120deg, rgba(56,189,248,0) 20%, rgba(125,211,252,.85) 50%, rgba(56,189,248,0) 80%);
+      background-size: 250% 100%; animation: borderSweep 5s linear infinite;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity: .7;
+    }
+    @keyframes borderSweep { from { background-position: 250% 0; } to { background-position: -150% 0; } }
+    @media (hover: hover) and (pointer: fine) {
+      .dark-fx:hover { transform: translateY(-5px); box-shadow: 0 30px 60px -16px rgba(56,189,248,.38), 0 0 0 1px rgba(125,211,252,.35); }
+      div.h-14.rounded-lg { transition: transform .25s ease, background-color .25s ease; }
+      div.h-14.rounded-lg:hover { transform: translateY(-3px) scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) { .dark-fx::before { animation: none !important; } }
+
+    /* ===== EFEK LOGO SILAU ===== */
+    .logo-fx img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+    .logo-big { animation: logoFloat 5s ease-in-out infinite alternate, logoPulse 2.8s ease-out infinite; }
+    @keyframes logoFloat { from { translate: 0 0; } to { translate: 0 -10px; } }
+    @keyframes logoPulse {
+      0%   { box-shadow: 0 24px 48px -12px rgba(56,189,248,.35), 0 0 0 0 rgba(125,211,252,.55); }
+      70%  { box-shadow: 0 24px 48px -12px rgba(56,189,248,.35), 0 0 0 26px rgba(125,211,252,0); }
+      100% { box-shadow: 0 24px 48px -12px rgba(56,189,248,.35), 0 0 0 0 rgba(125,211,252,0); }
+    }
+    .logo-orbit {
+      position: absolute; top: 50%; left: 50%; width: 13.5rem; height: 13.5rem; translate: -50% -50%;
+      border-radius: 9999px; border: 2px dashed rgba(125,211,252,.45); pointer-events: none; z-index: 5;
+      animation: orbitSpin 20s linear infinite;
+    }
+    .logo-orbit::after {
+      content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+      border-radius: 9999px; background: #7DD3FC; box-shadow: 0 0 14px 3px rgba(56,189,248,.9);
+    }
+    @keyframes orbitSpin { to { rotate: 360deg; } }
+    @media (max-width: 639px) { .logo-orbit { width: 11.5rem; height: 11.5rem; } }
+    @media (hover: hover) and (pointer: fine) {
+      .logo-fx:hover img { transform: rotate(360deg) scale(1.08); }
+      .logo-fx { transition: scale .35s ease, filter .35s ease; }
+      .logo-fx:hover { scale: 1.08; filter: drop-shadow(0 0 14px rgba(125,211,252,.7)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .logo-big, .logo-orbit { animation: none !important; } }
   </style>
 </head>
 <body class="min-h-screen bg-silver-mist text-[#0F172A] font-body antialiased">
@@ -1258,6 +1302,24 @@
       addEventListener('scroll', updateBar, { passive: true });
       updateBar();
 
+      // Tandai kotak gelap agar kena efek
+      document.querySelectorAll('section div.rounded-2xl[class*="hero-silver-dark"], section div.rounded-2xl[class*="bg-[#0F172A]"]')
+        .forEach((el) => el.classList.add('dark-fx'));
+
+
+      // Efek logo SILAU
+      document.querySelectorAll('.img-slot.rounded-full').forEach((el) => {
+        if (!el.querySelector('img[src*="logo-silau"]')) return;
+        el.classList.add('logo-fx');
+        if (el.classList.contains('w-40')) {
+          el.classList.add('logo-big');
+          const orbit = document.createElement('div');
+          orbit.className = 'logo-orbit';
+          orbit.setAttribute('aria-hidden', 'true');
+          el.parentElement.appendChild(orbit);
+        }
+      });
+
       // Blob hero melayang
       document.querySelectorAll('section > .blur-3xl').forEach((b, i) => {
         b.classList.add('blob-float');
@@ -1267,7 +1329,7 @@
       // Reveal saat scroll
       if (!reduce && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js');
-        const sel = 'section h1, section h2, section .glass-light, section .glass-light-tint, section .glass-dark, section .phone-frame, footer .glass-dark, footer h2';
+        const sel = 'section h1, section h2, section .glass-light, section .glass-light-tint, section .glass-dark, section .dark-fx, section .phone-frame, footer .glass-dark, footer h2';
         const all = Array.from(document.querySelectorAll(sel));
         const targets = all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
         const io = new IntersectionObserver((entries) => {
@@ -1288,7 +1350,7 @@
 
       if (fine && !reduce) {
         // Spotlight kursor pada kartu kaca
-        document.querySelectorAll('.glass-light, .glass-light-tint, .glass-dark').forEach((c) => {
+        document.querySelectorAll('.glass-light, .glass-light-tint, .glass-dark, .dark-fx').forEach((c) => {
           if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
           c.classList.add('spot');
           c.addEventListener('pointermove', (e) => {
