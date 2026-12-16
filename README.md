@@ -7,9 +7,6 @@ Buat folder `assets/` di dalam folder proyek ini (`porto-silau/assets/`), lalu s
 - `assets/logo-silau.png` — Logo SILAU
 - `assets/foto-kreator.jpg` — Foto profil Anda (tampil di Profil Footer)
 - `assets/hero-welcome.png`, `assets/hero-home.png`, `assets/hero-nota.png` — 3 layar utama untuk Hero
-- `assets/persona-laundry.png` — Gambar User Persona dari Figma
-- `assets/define-artefak.png` — Screenshot Problem Analysis / Affinity / User Persona
-- `assets/ideate-sketch.png` — Screenshot Sketch Prioritization Idea dari Figma
 - `assets/screen-welcome.png`, `assets/screen-beranda.png`, `assets/screen-form.png`, `assets/screen-daftar.png`, `assets/screen-nota.png` — 5 layar pilihan prototype SILAU terbaru
 - `assets/tester-1.jpg`, `assets/tester-2.jpg` — Foto dokumentasi Tester 1 (T.M.L.) & Tester 2 (L.W.Z.) *(blur/samarkan wajah)*
 
