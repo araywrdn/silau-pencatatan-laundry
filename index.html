@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
   <title>Portofolio Case Study — SILAU (Pencatat Transaksi Laundry)</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
@@ -108,6 +109,83 @@
     .img-slot.missing img { display: none; }
     .img-slot .fallback { display: none; }
     .img-slot.missing .fallback { display: flex; }
+
+    /* ===== EFEK TAMBAHAN ===== */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 100;
+      transform-origin: 0 50%; transform: scaleX(0);
+      background: linear-gradient(90deg, #38BDF8, #7DD3FC, #E0F2FE);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+    /* Reveal saat scroll (hanya aktif jika JS jalan) */
+    .js .reveal {
+      opacity: 0; translate: 0 32px;
+      transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1),
+                  transform .35s ease, box-shadow .35s ease, background-color .3s ease !important;
+      transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms, 0ms !important;
+    }
+    .js .reveal.in { opacity: 1; translate: 0 0; }
+    /* Hover card: naik + glow */
+    .glass-light, .glass-light-tint, .glass-dark { transition: transform .35s ease, box-shadow .35s ease; }
+    @media (hover: hover) and (pointer: fine) {
+      .glass-light:hover, .glass-light-tint:hover { transform: translateY(-6px); box-shadow: 0 30px 56px -18px rgba(3,105,161,.28), inset 0 1.5px 0 rgba(255,255,255,.98); }
+      .glass-dark:hover { transform: translateY(-4px); box-shadow: 0 30px 56px -16px rgba(56,189,248,.28), inset 0 1.5px 0 rgba(255,255,255,.4); }
+    }
+    /* Spotlight mengikuti kursor */
+    .spot::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      opacity: 0; transition: opacity .3s ease;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(125,211,252,.28), transparent 65%);
+    }
+    .spot:hover::after { opacity: 1; }
+    /* Gradien bergerak pada judul hero */
+    .text-chrome-light { background-size: 100% 200%; animation: chromeShift 6s ease-in-out infinite alternate; }
+    @keyframes chromeShift { from { background-position: 0 0; } to { background-position: 0 100%; } }
+    /* Blob hero melayang */
+    .blob-float { animation: blobFloat 12s ease-in-out infinite alternate; }
+    .blob-float.b2 { animation-duration: 16s; animation-direction: alternate-reverse; }
+    @keyframes blobFloat { from { translate: 0 0; scale: 1; } to { translate: 40px 30px; scale: 1.15; } }
+    /* Phone mengambang halus + tilt 3D */
+    .phone-frame { animation: phoneFloat 6s ease-in-out infinite alternate; transition: transform .2s ease-out; will-change: transform; }
+    @keyframes phoneFloat { from { translate: 0 0; } to { translate: 0 -10px; } }
+    /* Kilau pada tombol berlatar gradien */
+    a.bg-gradient-to-r { position: relative; overflow: hidden; }
+    a.bg-gradient-to-r::before {
+      content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent);
+      transform: skewX(-20deg); animation: btnShine 3.8s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes btnShine { 0%, 55% { left: -80%; } 100% { left: 140%; } }
+    /* Garis bawah animasi di nav */
+    .nav-link { position: relative; padding-bottom: 2px; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%;
+      background: #38BDF8; transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+    }
+    .nav-link:hover::after, .nav-link.text-white::after { transform: scaleX(1); }
+    /* Zoom halus pada gambar di dalam kartu */
+    .glass-light img, .glass-light-tint img { transition: transform .5s ease; }
+    @media (hover: hover) and (pointer: fine) { .glass-light:hover img, .glass-light-tint:hover img { transform: scale(1.03); } }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; translate: none; transition: none !important; }
+      .text-chrome-light, .blob-float, .phone-frame, a.bg-gradient-to-r::before { animation: none !important; }
+    }
+
+    /* ===== OPTIMASI MOBILE ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { overflow-x: clip; }
+    img { max-width: 100%; }
+    header nav { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    header nav::-webkit-scrollbar { display: none; }
+    .nav-link { padding: 8px 2px; }
+    @media (max-width: 639px) {
+      .glass-light, .glass-light-tint, .glass-dark { backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%); }
+      .blur-3xl { filter: blur(32px); }
+      .phone-frame { animation-duration: 8s; }
+      .js .reveal { translate: 0 20px; }
+      section { overflow-wrap: anywhere; }
+      header .max-w-\[1120px\] { gap: .75rem; }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-silver-mist text-[#0F172A] font-body antialiased">
@@ -1153,6 +1231,7 @@
             const active = link.getAttribute('href') === '#' + entry.target.id;
             link.classList.toggle('text-white', active);
             link.classList.toggle('font-medium', active);
+            if (active && link.scrollIntoView && innerWidth < 640) link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
           });
         });
       },
@@ -1160,6 +1239,76 @@
     );
 
     sections.forEach((sec) => observer.observe(sec));
+  </script>
+
+  <script>
+    /* ===== EFEK TAMBAHAN ===== */
+    (function () {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // Progress bar scroll
+      const bar = document.createElement('div');
+      bar.id = 'scroll-progress';
+      document.body.prepend(bar);
+      const updateBar = () => {
+        const h = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+      };
+      addEventListener('scroll', updateBar, { passive: true });
+      updateBar();
+
+      // Blob hero melayang
+      document.querySelectorAll('section > .blur-3xl').forEach((b, i) => {
+        b.classList.add('blob-float');
+        if (i % 2) b.classList.add('b2');
+      });
+
+      // Reveal saat scroll
+      if (!reduce && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js');
+        const sel = 'section h1, section h2, section .glass-light, section .glass-light-tint, section .glass-dark, section .phone-frame, footer .glass-dark, footer h2';
+        const all = Array.from(document.querySelectorAll(sel));
+        const targets = all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach((el) => {
+          // delay bertahap untuk saudara sekelompok
+          const idx = Array.from(el.parentElement.children).filter((c) => targets.includes(c)).indexOf(el);
+          el.style.setProperty('--d', Math.max(idx, 0) * 90 + 'ms');
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+      }
+
+      if (fine && !reduce) {
+        // Spotlight kursor pada kartu kaca
+        document.querySelectorAll('.glass-light, .glass-light-tint, .glass-dark').forEach((c) => {
+          if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+          c.classList.add('spot');
+          c.addEventListener('pointermove', (e) => {
+            const r = c.getBoundingClientRect();
+            c.style.setProperty('--mx', e.clientX - r.left + 'px');
+            c.style.setProperty('--my', e.clientY - r.top + 'px');
+          });
+        });
+        // Tilt 3D pada frame HP
+        document.querySelectorAll('.phone-frame').forEach((p) => {
+          p.addEventListener('pointermove', (e) => {
+            const r = p.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            p.style.transform = 'perspective(900px) rotateY(' + x * 10 + 'deg) rotateX(' + -y * 10 + 'deg) scale(1.02)';
+          });
+          p.addEventListener('pointerleave', () => { p.style.transform = ''; });
+        });
+      }
+    })();
   </script>
 
 </body>
